@@ -1,0 +1,18 @@
+2026-04-16 11:16:29.372951+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "create table [*]order (id bigint not null, product_name varchar(255), quantity integer not null, primary key (id))"; expected "identifier"; SQL statement:
+create table order (id bigint not null, product_name varchar(255), quantity integer not null, primary key (id)) [42001-240]
+2026-04-16 11:40:33.616095+05:30 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS_ROLES" not found; SQL statement:
+select * from users_roles [42102-240]
+2026-04-16 11:47:50.060597+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "drop table if exists [*]order cascade "; expected "identifier"; SQL statement:
+drop table if exists order cascade  [42001-240]
+2026-04-16 11:47:50.077599+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "create table [*]order (quantity integer not null, id bigint not null, product_name varchar(255), primary key (id))"; expected "identifier"; SQL statement:
+create table order (quantity integer not null, id bigint not null, product_name varchar(255), primary key (id)) [42001-240]
+2026-04-16 11:53:15.976204+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "drop table if exists [*]order cascade "; expected "identifier"; SQL statement:
+drop table if exists order cascade  [42001-240]
+2026-04-16 11:53:15.992368+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "create table [*]order (quantity integer not null, id bigint not null, product_name varchar(255), primary key (id))"; expected "identifier"; SQL statement:
+create table order (quantity integer not null, id bigint not null, product_name varchar(255), primary key (id)) [42001-240]

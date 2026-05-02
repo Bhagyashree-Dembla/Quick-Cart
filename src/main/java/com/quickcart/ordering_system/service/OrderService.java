@@ -1,23 +1,54 @@
 package com.quickcart.ordering_system.service;
 
+import com.quickcart.ordering_system.dto.OrderRequestDto;
+import com.quickcart.ordering_system.dto.OrderResponseDto;
 import com.quickcart.ordering_system.entity.Order;
+import com.quickcart.ordering_system.kafka.event.OrderCreatedEvent;
+import com.quickcart.ordering_system.kafka.producer.OrderEventPublisher;
 import com.quickcart.ordering_system.repository.OrderRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
 public class OrderService {
 
-    @Autowired
-    private OrderRepository repo;
+    private final OrderRepository repo;
+    private final OrderEventPublisher orderEventPublisher;
 
-    public Order createOrder(Order order) {
-        return repo.save(order);
+    public OrderService(OrderRepository repo, OrderEventPublisher orderEventPublisher) {
+        this.repo = repo;
+        this.orderEventPublisher = orderEventPublisher;
     }
 
-    public List<Order> getAllOrders(){
-        return repo.findAll();
+//    Create
+    public OrderResponseDto createOrder(OrderRequestDto request) {
+        Order order = new Order();
+        order.setProductName(request.getProductName());
+        order.setQuantity(request.getQuantity());
+        Order saved = repo.save(order);
+
+        orderEventPublisher.publishOrderCreated(new OrderCreatedEvent(
+                saved.getId(),
+                saved.getProductName(),
+                saved.getQuantity(),
+                Instant.now()
+        ));
+
+        return new OrderResponseDto(
+                saved.getId(),
+                saved.getProductName(),
+                saved.getQuantity()
+        );
+    }
+//  Get All
+    public List<OrderResponseDto> getAllOrders(){
+        return repo.findAll().stream()
+                .map(order -> new OrderResponseDto(
+                        order.getId(),
+                        order.getProductName(),
+                        order.getQuantity()
+                )).toList();
     }
 }
