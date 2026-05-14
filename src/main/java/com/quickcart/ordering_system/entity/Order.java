@@ -1,22 +1,20 @@
 package com.quickcart.ordering_system.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-/**
- * @ Data is equivalent to @Getter @Setter @RequiredArgsConstructor @ToString @EqualsAndHashCode.
- */
 @Data
-@Table(name= "orders")
+@Table(name = "orders")
 public class Order {
+
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String productName;
+
+    @Column(nullable = false)
     private int quantity;
 }

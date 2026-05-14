@@ -22,11 +22,10 @@ public class OrderService {
         this.orderEventPublisher = orderEventPublisher;
     }
 
-//    Create
     public OrderResponseDto createOrder(OrderRequestDto request) {
         Order order = new Order();
-        order.setProductName(request.getProductName());
-        order.setQuantity(request.getQuantity());
+        order.setProductName(request.productName());
+        order.setQuantity(request.quantity());
         Order saved = repo.save(order);
 
         orderEventPublisher.publishOrderCreated(new OrderCreatedEvent(
@@ -42,7 +41,7 @@ public class OrderService {
                 saved.getQuantity()
         );
     }
-//  Get All
+
     public List<OrderResponseDto> getAllOrders(){
         return repo.findAll().stream()
                 .map(order -> new OrderResponseDto(
